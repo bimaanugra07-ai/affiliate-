@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Generator - Creator Tools</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+        .neon-glow-hover:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E5E7EB;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-start min-h-screen">
+
+    <!-- Mobile Frame Simulation Container -->
+    <div class="w-full max-w-md min-h-screen bg-white flex flex-col relative shadow-2xl border border-gray-100 overflow-hidden pb-20">
+
+        <!-- Toast Notification system -->
+        <div id="toast" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 bg-gray-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none">
+            <span id="toast-icon" class="text-[#00FF88]"><i class="fas fa-check-circle"></i></span>
+            <span id="toast-msg">Notifikasi</span>
+        </div>
+
+        <!-- Global Header -->
+        <header class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4 flex items-center justify-between z-40">
+            <div class="flex items-center gap-2.5">
+                <!-- App Logo: Letter "A" + growth arrow -->
+                <div class="w-10 h-10 bg-black rounded-xl flex items-center justify-center relative overflow-hidden neon-glow">
+                    <span class="text-white font-extrabold text-xl z-10 select-none">A</span>
+                    <div class="absolute right-1 top-1 text-[#00FF88] text-xs">
+                        <i class="fas fa-arrow-trend-up"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight text-gray-900">Affiliate<span class="text-[#00FF88] bg-black px-1.5 py-0.5 rounded ml-1 text-xs">GEN</span></h1>
+                    <p class="text-[10px] text-gray-400 font-semibold tracking-wider uppercase">Scale Up Your Sales</p>
+                </div>
+            </div>
+            <button onclick="switchTab('profile')" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-colors">
+                <i class="fas fa-user text-sm"></i>
+            </button>
+        </header>
+
+        <!-- Main Content View Area -->
+        <main class="flex-1 px-5 py-6">
+
+            <!-- SECTION 1: DASHBOARD -->
+            <div id="view-dashboard" class="space-y-6">
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-br from-black to-gray-800 rounded-2xl p-6 text-white relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-[#00FF88]/10 rounded-full blur-2xl"></div>
+                    <p class="text-xs font-semibold text-[#00FF88] tracking-widest uppercase mb-1">ALL-IN-ONE SOLUTION</p>
+                    <h2 class="text-2xl font-extrabold tracking-tight mb-2">Hai, Creator! 👋</h2>
+                    <p class="text-gray-300 text-xs leading-relaxed">Semua yang kamu butuhkan untuk jadi affiliator sukses, dalam satu platform pintar.</p>
+                </div>
+
+                <!-- Section Title -->
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">AI Creator Features</h3>
+                    <!-- Grid 2x2 Feature Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Card 1: AI Affiliate Image -->
+                        <div onclick="openFeature('image')" class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-gray-200 transition-all cursor-pointer group">
+                            <div class="w-10 h-10 rounded-full bg-[#00FF88]/10 flex items-center justify-center text-black mb-3 group-hover:scale-105 transition-transform">
+                                <i class="fas fa-image text-lg text-[#00FF88]"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-gray-900 mb-1">AI Affiliate Image</h4>
+                            <p class="text-[10px] text-gray-500 leading-relaxed">Buat gambar produk aesthetic & high converting</p>
+                        </div>
+
+                        <!-- Card 2: AI Script Generator -->
+                        <div onclick="openFeature('script')" class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-gray-200 transition-all cursor-pointer group">
+                            <div class="w-10 h-10 rounded-full bg-[#00FF88]/10 flex items-center justify-center text-black mb-3 group-hover:scale-105 transition-transform">
+                                <i class="fas fa-pen-nib text-lg text-[#00FF88]"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-gray-900 mb-1">AI Script Generator</h4>
+                            <p class="text-[10px] text-gray-500 leading-relaxed">Generate script affiliate otomatis siap pakai</p>
+                        </div>
+
+                        <!-- Card 3: AI Riset Produk -->
+                        <div onclick="openFeature('research')" class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-gray-200 transition-all cursor-pointer group">
+                            <div class="w-10 h-10 rounded-full bg-[#00FF88]/10 flex items-center justify-center text-black mb-3 group-hover:scale-105 transition-transform">
+                                <i class="fas fa-chart-line text-lg text-[#00FF88]"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-gray-900 mb-1">AI Riset Produk</h4>
+                            <p class="text-[10px] text-gray-500 leading-relaxed">Temukan produk trending TikTok & Shopee</p>
+                        </div>
+
+                        <!-- Card 4: AI Voice Over -->
+                        <div onclick="openFeature('voice')" class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-gray-200 transition-all cursor-pointer group">
+                            <div class="w-10 h-10 rounded-full bg-[#00FF88]/10 flex items-center justify-center text-black mb-3 group-hover:scale-105 transition-transform">
+                                <i class="fas fa-microphone text-lg text-[#00FF88]"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-gray-900 mb-1">AI Voice Over</h4>
+                            <p class="text-[10px] text-gray-500 leading-relaxed">Ubah teks jadi voice over natural</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutorial Banner / Tip -->
+                <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 flex gap-3 items-start">
+                    <span class="text-amber-500 mt-0.5"><i class="fas fa-lightbulb"></i></span>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-900">Tips Affiliator Pro</h4>
+                        <p class="text-[11px] text-gray-500 leading-relaxed mt-1">Gunakan kombinasi AI Riset Produk untuk cari ide, generate scriptnya, lalu buat Voice Over dan gambarnya di sini!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: FEATURE 1 (AI AFFILIATE IMAGE) -->
+            <div id="view-feature-image" class="hidden space-y-6">
+                <!-- Back Button -->
+                <button onclick="backToDashboard()" class="inline-flex items-center gap-2 text-xs font-bold text-gray-600 hover:text-black transition-colors">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+
+                <!-- Screen Title -->
+                <div>
+                    <h2 class="text-lg font-extrabold text-gray-900">AI Affiliate Image</h2>
+                    <p class="text-xs text-gray-500 mt-1">Hasilkan visual premium penarik komisi tinggi</p>
+                </div>
+
+                <!-- Input Panel -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
+                    <!-- Image Upload (Multi Image) -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Upload Gambar Produk (Opsional)</label>
+                        <div id="image-upload-area" class="border-2 border-dashed border-gray-200 hover:border-[#00FF88] rounded-xl p-6 text-center cursor-pointer transition-colors relative">
+                            <input type="file" id="image-files" multiple accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleImageSelection(this)">
+                            <div class="space-y-2">
+                                <i class="fas fa-cloud-upload-alt text-2xl text-gray-400"></i>
+                                <p class="text-xs text-gray-600 font-medium">Klik untuk upload atau drag gambar</p>
+                                <p class="text-[10px] text-gray-400">Mendukung multi-file (Format: PNG, JPG)</p>
+                            </div>
+                        </div>
+                        <!-- Preview Uploaded Images -->
+                        <div id="uploaded-previews" class="flex flex-wrap gap-2 mt-3"></div>
+                    </div>
+
+                    <!-- Custom Prompt Input -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Prompt Tambahan / Deskripsi</label>
+                        <textarea id="image-prompt" rows="3" class="w-full text-xs p-3 border border-gray-200 rounded-xl focus:ring-1 focus:ring-black focus:outline-none" placeholder="Contoh: Tambahkan hiasan kelopak mawar pink berserakan, background marmer mewah..."></textarea>
+                    </div>
+
+                    <!-- Grid Options: Aspect Ratio & Image Count -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Aspect Ratio</label>
+                            <select id="image-ratio" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="9:16">9:16 (TikTok/Reels)</option>
+                                <option value="1:1" selected>1:1 (Shopee/Feed)</option>
+                                <option value="4:5">4:5 (Instagram)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Jumlah Gambar</label>
+                            <select id="image-count" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="1">1 Gambar</option>
+                                <option value="2">2 Gambar</option>
+                                <option value="3">3 Gambar</option>
+                                <option value="4">4 Gambar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button id="btn-generate-image" onclick="generateAffiliateImage()" class="w-full bg-[#00FF88] text-black font-extrabold text-sm py-3.5 rounded-xl neon-glow-hover transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-magic"></i> Generate Image
+                    </button>
+                </div>
+
+                <!-- Generation Loader -->
+                <div id="image-loader" class="hidden text-center py-8 space-y-3">
+                    <div class="inline-block w-8 h-8 border-4 border-[#00FF88] border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-xs text-gray-500 font-medium">Menghubungi AI... Membuat mahakarya aesthetic...</p>
+                </div>
+
+                <!-- Outputs Container -->
+                <div id="image-output-panel" class="hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wider">Hasil AI Image</h3>
+                        <button onclick="generateAffiliateImage(true)" class="text-xs font-bold text-gray-600 hover:text-black flex items-center gap-1.5 transition-colors">
+                            <i class="fas fa-redo"></i> Regenerate Variasi Baru
+                        </button>
+                    </div>
+                    <!-- Output Grid -->
+                    <div id="image-results-grid" class="grid grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: FEATURE 2 (AI SCRIPT GENERATOR) -->
+            <div id="view-feature-script" class="hidden space-y-6">
+                <!-- Back Button -->
+                <button onclick="backToDashboard()" class="inline-flex items-center gap-2 text-xs font-bold text-gray-600 hover:text-black transition-colors">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+
+                <!-- Screen Title -->
+                <div>
+                    <h2 class="text-lg font-extrabold text-gray-900">AI Script Generator</h2>
+                    <p class="text-xs text-gray-500 mt-1">Rancang script berkonversi tinggi dalam 1 paragraf hooky</p>
+                </div>
+
+                <!-- Input Panel -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
+                    <!-- Image Upload -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Upload Gambar Produk (Opsional)</label>
+                        <div id="script-upload-area" class="border-2 border-dashed border-gray-200 hover:border-[#00FF88] rounded-xl p-5 text-center cursor-pointer transition-colors relative">
+                            <input type="file" id="script-product-image" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleScriptImage(this)">
+                            <div class="space-y-1">
+                                <i class="fas fa-camera text-xl text-gray-400"></i>
+                                <p class="text-[11px] text-gray-600 font-medium">Upload gambar untuk deskripsi otomatis</p>
+                            </div>
+                        </div>
+                        <div id="script-image-preview" class="hidden mt-3 relative w-20 h-20 rounded-xl overflow-hidden border border-gray-100">
+                            <img id="script-preview-img" class="w-full h-full object-cover">
+                            <button onclick="removeScriptImage()" class="absolute top-1 right-1 bg-black/70 text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px]"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Product Name/Details if no image -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Detail/Nama Produk</label>
+                        <input type="text" id="script-product-name" class="w-full text-xs p-3 border border-gray-200 rounded-xl focus:ring-1 focus:ring-black focus:outline-none" placeholder="Contoh: Skincare Serum Brightening Glow & Bright">
+                    </div>
+
+                    <!-- Type of Content & Target Audience -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Jenis Konten</label>
+                            <select id="script-type" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="Storytelling" selected>Storytelling</option>
+                                <option value="Edukasi">Edukasi</option>
+                                <option value="Hard Selling">Hard Selling</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Target Audience</label>
+                            <select id="script-target" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="Gen Z" selected>Gen Z</option>
+                                <option value="Ibu Rumah Tangga">Ibu Rumah Tangga</option>
+                                <option value="Mahasiswa">Mahasiswa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button id="btn-generate-script" onclick="generateScript()" class="w-full bg-[#00FF88] text-black font-extrabold text-sm py-3.5 rounded-xl neon-glow-hover transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-wand-magic-sparkles"></i> Generate Script
+                    </button>
+                </div>
+
+                <!-- Script Generation Loader -->
+                <div id="script-loader" class="hidden text-center py-8 space-y-3">
+                    <div class="inline-block w-8 h-8 border-4 border-[#00FF88] border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-xs text-gray-500 font-medium">Merancang kata-kata ajaib...</p>
+                </div>
+
+                <!-- Output Box (Single Block Paragraph) -->
+                <div id="script-output-panel" class="hidden space-y-3">
+                    <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wider">Script Affiliate Hasil AI</h3>
+                    <div class="bg-gradient-to-tr from-gray-50 to-white border border-gray-100 p-5 rounded-2xl relative shadow-inner">
+                        <p id="script-result-text" class="text-xs text-gray-800 leading-relaxed font-medium mb-4 select-all"></p>
+                        <div class="flex justify-end gap-2">
+                            <button onclick="copyToClipboard('script-result-text')" class="bg-black hover:bg-gray-800 text-white text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition-colors font-semibold">
+                                <i class="fas fa-copy"></i> Copy Script
+                            </button>
+                            <button onclick="sendScriptToVO()" class="bg-[#00FF88] text-black text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition-colors font-bold">
+                                <i class="fas fa-microphone"></i> Jadikan VO
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: FEATURE 3 (AI RISET PRODUK GENERATOR) -->
+            <div id="view-feature-research" class="hidden space-y-6">
+                <!-- Back Button -->
+                <button onclick="backToDashboard()" class="inline-flex items-center gap-2 text-xs font-bold text-gray-600 hover:text-black transition-colors">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+
+                <!-- Screen Title -->
+                <div>
+                    <h2 class="text-lg font-extrabold text-gray-900">AI Riset Produk</h2>
+                    <p class="text-xs text-gray-500 mt-1">Temukan produk terlaris dengan data trending real-time</p>
+                </div>
+
+                <!-- Input Panel -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Platform</label>
+                            <select id="research-platform" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="TikTok Shop" selected>TikTok Shop</option>
+                                <option value="Shopee">Shopee</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Periode</label>
+                            <select id="research-period" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="Hari ini" selected>Hari ini</option>
+                                <option value="Minggu ini">Minggu ini</option>
+                                <option value="Bulan ini">Bulan ini</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category Dropdown -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Kategori Produk</label>
+                        <select id="research-category" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                            <option value="Skincare" selected>Skincare & Kecantikan</option>
+                            <option value="Fashion wanita">Fashion Wanita</option>
+                            <option value="Fashion pria">Fashion Pria</option>
+                            <option value="Peralatan rumah tangga">Peralatan Rumah Tangga</option>
+                            <option value="Elektronik">Elektronik & Gadget</option>
+                            <option value="Aksesoris">Aksesoris & Perhiasan</option>
+                            <option value="Kaos">Kaos & Atasan</option>
+                            <option value="Tas">Tas & Ransel</option>
+                            <option value="Sepatu">Sepatu & Sneakers</option>
+                        </select>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button id="btn-run-research" onclick="runProductResearch()" class="w-full bg-[#00FF88] text-black font-extrabold text-sm py-3.5 rounded-xl neon-glow-hover transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-search-dollar"></i> Riset Sekarang
+                    </button>
+                </div>
+
+                <!-- Research Generation Loader -->
+                <div id="research-loader" class="hidden text-center py-8 space-y-3">
+                    <div class="inline-block w-8 h-8 border-4 border-[#00FF88] border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-xs text-gray-500 font-medium">Membaca pasar, menganalisis algoritma tren terbaru...</p>
+                </div>
+
+                <!-- Output Cards Grid -->
+                <div id="research-output-panel" class="hidden space-y-4">
+                    <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wider">Top 10 Produk Trending</h3>
+                    <div id="research-results-list" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: FEATURE 4 (AI VOICE OVER GENERATOR) -->
+            <div id="view-feature-voice" class="hidden space-y-6">
+                <!-- Back Button -->
+                <button onclick="backToDashboard()" class="inline-flex items-center gap-2 text-xs font-bold text-gray-600 hover:text-black transition-colors">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+
+                <!-- Screen Title -->
+                <div>
+                    <h2 class="text-lg font-extrabold text-gray-900">AI Voice Over</h2>
+                    <p class="text-xs text-gray-500 mt-1">Ubah narasi promosi menjadi audio realistis dalam hitungan detik</p>
+                </div>
+
+                <!-- Input Panel -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
+                    <!-- Text Area Input -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Teks Narasi</label>
+                        <textarea id="voice-text" rows="4" class="w-full text-xs p-3 border border-gray-200 rounded-xl focus:ring-1 focus:ring-black focus:outline-none" placeholder="Masukkan naskah yang ingin diubah menjadi suara..."></textarea>
+                    </div>
+
+                    <!-- Voice Style & Character Option -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Gaya Suara</label>
+                            <select id="voice-style" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="Edukasi" selected>Edukasi</option>
+                                <option value="Storytelling">Storytelling</option>
+                                <option value="Selling">Selling</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Karakter</label>
+                            <select id="voice-character" class="w-full text-xs p-3 border border-gray-200 rounded-xl bg-white focus:ring-1 focus:ring-black focus:outline-none font-semibold">
+                                <option value="Dewi">Dewi (Lembut)</option>
+                                <option value="Rani" selected>Rani (Ceria)</option>
+                                <option value="Sinta">Sinta (Profesional)</option>
+                                <option value="Maya">Maya (Santai)</option>
+                                <option value="Lina">Lina (Energik)</option>
+                                <option value="Ardi">Ardi (Tegas)</option>
+                                <option value="Budi">Budi (Santai)</option>
+                                <option value="Dika">Dika (Energik)</option>
+                                <option value="Rizal">Rizal (Deep Voice)</option>
+                                <option value="Andra">Andra (Profesional)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button id="btn-generate-voice" onclick="generateVoiceOver()" class="w-full bg-[#00FF88] text-black font-extrabold text-sm py-3.5 rounded-xl neon-glow-hover transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-volume-up"></i> Generate Voice
+                    </button>
+                </div>
+
+                <!-- Voice Generation Loader -->
+                <div id="voice-loader" class="hidden text-center py-8 space-y-3">
+                    <div class="inline-block w-8 h-8 border-4 border-[#00FF88] border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-xs text-gray-500 font-medium">Sintesis frekuensi audio... Merender suara natural...</p>
+                </div>
+
+                <!-- Output Player Panel -->
+                <div id="voice-output-panel" class="hidden space-y-3">
+                    <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wider">Hasil Audio Promosi</h3>
+                    <div class="bg-gray-50 border border-gray-100 p-4 rounded-xl space-y-4">
+                        <div class="flex items-center gap-4">
+                            <button id="btn-voice-play" onclick="togglePlayVoice()" class="w-12 h-12 rounded-full bg-black text-[#00FF88] flex items-center justify-center text-lg shadow-md hover:scale-105 transition-transform">
+                                <i id="voice-play-icon" class="fas fa-play ml-1"></i>
+                            </button>
+                            <div class="flex-1">
+                                <p class="text-xs font-bold text-gray-900">Audio Voice Over</p>
+                                <p class="text-[10px] text-gray-400" id="voice-info-subtitle">Suara: Rani | Gaya: Edukasi</p>
+                            </div>
+                        </div>
+                        <audio id="audio-element" class="hidden" onended="onAudioEnded()"></audio>
+                        <!-- Interactive Progress -->
+                        <div class="flex items-center gap-2">
+                            <span id="audio-time-current" class="text-[10px] font-mono text-gray-400">0:00</span>
+                            <div class="flex-1 bg-gray-200 h-1.5 rounded-full relative cursor-pointer" onclick="seekAudio(event)">
+                                <div id="audio-progress-bar" class="absolute left-0 top-0 h-full bg-[#00FF88] rounded-full w-0"></div>
+                            </div>
+                            <span id="audio-time-total" class="text-[10px] font-mono text-gray-400">0:00</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <a id="btn-voice-download" download="affiliate-vo.wav" class="flex-1 bg-gray-900 text-white hover:bg-black text-xs py-2.5 rounded-xl font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                                <i class="fas fa-download"></i> Download Suara
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 6: RIWAYAT TAB -->
+            <div id="view-tab-history" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-gray-900">Riwayat Generator</h2>
+                        <p class="text-xs text-gray-500 mt-1">Daftar kreasi konten yang pernah kamu buat</p>
+                    </div>
+                    <button onclick="clearHistory()" class="text-[11px] font-bold text-red-500 hover:text-red-600 transition-colors">
+                        Hapus Semua
+                    </button>
+                </div>
+                <!-- Custom Inner Nav Tabs for History Categories -->
+                <div class="flex bg-gray-100 p-1 rounded-xl">
+                    <button onclick="filterHistory('all')" id="hist-tab-all" class="flex-1 py-1.5 text-center text-xs font-bold rounded-lg transition-colors bg-white shadow-sm text-black">Semua</button>
+                    <button onclick="filterHistory('image')" id="hist-tab-image" class="flex-1 py-1.5 text-center text-xs font-bold rounded-lg text-gray-500 hover:text-black transition-colors">Gambar</button>
+                    <button onclick="filterHistory('script')" id="hist-tab-script" class="flex-1 py-1.5 text-center text-xs font-bold rounded-lg text-gray-500 hover:text-black transition-colors">Script</button>
+                    <button onclick="filterHistory('voice')" id="hist-tab-voice" class="flex-1 py-1.5 text-center text-xs font-bold rounded-lg text-gray-500 hover:text-black transition-colors">Suara</button>
+                </div>
+                <!-- History Feed List -->
+                <div id="history-items-container" class="space-y-4 max-h-[60vh] overflow-y-auto custom-scrollbar"></div>
+            </div>
+
+            <!-- SECTION 7: FAVORIT TAB -->
+            <div id="view-tab-favorites" class="hidden space-y-6">
+                <div>
+                    <h2 class="text-lg font-extrabold text-gray-900">Produk Terfavorit</h2>
+                    <p class="text-xs text-gray-500 mt-1">Ide produk trending hasil riset yang kamu simpan</p>
+                </div>
+                <!-- Favorites Container -->
+                <div id="favorites-container" class="space-y-4"></div>
+            </div>
+
+            <!-- SECTION 8: AKUN TAB -->
+            <div id="view-tab-profile" class="hidden space-y-6">
+                <div class="text-center py-6">
+                    <div class="w-20 h-20 bg-black text-[#00FF88] rounded-full mx-auto flex items-center justify-center text-3xl font-extrabold shadow-lg relative mb-3">
+                        AG
+                        <div class="absolute bottom-0 right-0 w-6 h-6 bg-[#00FF88] text-black border-2 border-white rounded-full flex items-center justify-center text-xs">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-base font-extrabold text-gray-900">Creator Premium</h3>
+                    <p class="text-xs text-gray-400">ID Member: AG-45928</p>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="grid grid-cols-3 gap-3 bg-gray-50 border border-gray-100 p-4 rounded-2xl text-center">
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Hasil Gambar</p>
+                        <p id="profile-stat-images" class="text-base font-extrabold text-gray-900 mt-0.5">0</p>
+                    </div>
+                    <div class="border-x border-gray-200">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Script Video</p>
+                        <p id="profile-stat-scripts" class="text-base font-extrabold text-gray-900 mt-0.5">0</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Suara VO</p>
+                        <p id="profile-stat-voices" class="text-base font-extrabold text-gray-900 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <!-- Action Items -->
+                <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
+                    <div class="flex items-center justify-between p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#00FF88]/10 flex items-center justify-center text-[#00FF88]"><i class="fas fa-shield-alt text-xs"></i></div>
+                            <span class="text-xs font-bold text-gray-800">Keamanan Akun</span>
+                        </div>
+                        <i class="fas fa-angle-right text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#00FF88]/10 flex items-center justify-center text-[#00FF88]"><i class="fas fa-sliders-h text-xs"></i></div>
+                            <span class="text-xs font-bold text-gray-800">Konfigurasi API</span>
+                        </div>
+                        <i class="fas fa-angle-right text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors cursor-pointer" onclick="showNotification('Aplikasi Affiliate Generator Versi 1.0.0 siap digunakan!', 'success')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#00FF88]/10 flex items-center justify-center text-[#00FF88]"><i class="fas fa-info-circle text-xs"></i></div>
+                            <span class="text-xs font-bold text-gray-800">Informasi Aplikasi</span>
+                        </div>
+                        <i class="fas fa-angle-right text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- BOTTOM NAVBAR -->
+        <nav class="absolute bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-100 flex items-center justify-around px-2 z-40">
+            <!-- Beranda Tab -->
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center justify-center w-14 h-full text-[#00FF88] transition-colors">
+                <i class="fas fa-house text-lg"></i>
+                <span class="text-[9px] font-bold mt-1">Beranda</span>
+            </button>
+            <!-- Riwayat Tab -->
+            <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center w-14 h-full text-gray-400 hover:text-black transition-colors">
+                <i class="fas fa-clock-rotate-left text-lg"></i>
+                <span class="text-[9px] font-bold mt-1">Riwayat</span>
+            </button>
+            <!-- Favorit Tab -->
+            <button onclick="switchTab('favorites')" id="nav-favorites" class="flex flex-col items-center justify-center w-14 h-full text-gray-400 hover:text-black transition-colors">
+                <i class="fas fa-heart text-lg"></i>
+                <span class="text-[9px] font-bold mt-1">Favorit</span>
+            </button>
+            <!-- Akun Tab -->
+            <button onclick="switchTab('profile')" id="nav-profile" class="flex flex-col items-center justify-center w-14 h-full text-gray-400 hover:text-black transition-colors">
+                <i class="fas fa-user-gear text-lg"></i>
+                <span class="text-[9px] font-bold mt-1">Akun</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Scripts & API Logics -->
+    <script>
+        // Global State & Configuration
+        const apiKey = ""; // Diserahkan ke sistem runtime Canvas
+        let currentScreen = 'dashboard';
+        let uploadFilesBase64 = []; // For storing uploaded files as Base64 encoded strings
+        let scriptImgBase64 = null; // Storing single image for script generator
+        
+        // Voice Character Code Mapping
+        const voiceMapping = {
+            "Dewi": "Vindemiatrix",
+            "Rani": "Puck",
+            "Sinta": "Charon",
+            "Maya": "Callirrhoe",
+            "Lina": "Fenrir",
+            "Ardi": "Kore",
+            "Budi": "Umbriel",
+            "Dika": "Aoede",
+            "Rizal": "Algenib",
+            "Andra": "Sadaltager"
+        };
+
+        // Initialize local database storage
+        if(!localStorage.getItem('ag_history')) localStorage.setItem('ag_history', JSON.stringify([]));
+        if(!localStorage.getItem('ag_favorites')) localStorage.setItem('ag_favorites', JSON.stringify([]));
+
+        window.onload = function() {
+            // Load stats & clean start
+            updateProfileStats();
+            renderHistory('all');
+            renderFavorites();
+        };
+
+        // SCREEN ROUTING & TABS NAVIGATION
+        function switchTab(tabId) {
+            // Hide all main view sections
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-tab-history').classList.add('hidden');
+            document.getElementById('view-tab-favorites').classList.add('hidden');
+            document.getElementById('view-tab-profile').classList.add('hidden');
+            
+            // Hide specific feature screens
+            document.getElementById('view-feature-image').classList.add('hidden');
+            document.getElementById('view-feature-script').classList.add('hidden');
+            document.getElementById('view-feature-research').classList.add('hidden');
+            document.getElementById('view-feature-voice').classList.add('hidden');
+
+            // Reset navigation tab indicators
+            const tabs = ['dashboard', 'history', 'favorites', 'profile'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`nav-${t}`);
+                if (el) {
+                    el.classList.remove('text-[#00FF88]');
+                    el.classList.add('text-gray-400', 'hover:text-black');
+                }
+            });
+
+            // Show current active tab or dashboard fallback
+            if (tabs.includes(tabId)) {
+                const targetId = tabId === 'dashboard' ? 'view-dashboard' : `view-tab-${tabId}`;
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    targetEl.classList.remove('hidden');
+                }
+                const navEl = document.getElementById(`nav-${tabId}`);
+                if (navEl) {
+                    navEl.classList.remove('text-gray-400', 'hover:text-black');
+                    navEl.classList.add('text-[#00FF88]');
+                }
+                currentScreen = tabId;
+            } else {
+                // If special profile access outside tabs is needed
+                document.getElementById('view-tab-profile').classList.remove('hidden');
+                document.getElementById(`nav-profile`).classList.remove('text-gray-400', 'hover:text-black');
+                document.getElementById(`nav-profile`).classList.add('text-[#00FF88]');
+                currentScreen = 'profile';
+            }
+
+            // Sync dynamic content on screen open
+            if(tabId === 'history') renderHistory('all');
+            if(tabId === 'favorites') renderFavorites();
+            if(tabId === 'profile') updateProfileStats();
+        }
+
+        function openFeature(featureId) {
+            // Hide all tab views
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-tab-history').classList.add('hidden');
+            document.getElementById('view-tab-favorites').classList.add('hidden');
+            document.getElementById('view-tab-profile').classList.add('hidden');
+            
+            // Show requested feature screen
+            document.getElementById(`view-feature-${featureId}`).classList.remove('hidden');
+            currentScreen = featureId;
+        }
+
+        function backToDashboard() {
+            switchTab('dashboard');
+        }
+
+        // Notification utility
+        function showNotification(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-msg');
+
+            msg.innerText = message;
+            if (type === 'error') {
+                icon.innerHTML = '<i class="fas fa-times-circle text-red-500"></i>';
+            } else {
+                icon.innerHTML = '<i class="fas fa-check-circle text-[#00FF88]"></i>';
+            }
+
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // FILE HANDLING UTILITIES
+        function handleImageSelection(input) {
+            const container = document.getElementById('uploaded-previews');
+            container.innerHTML = '';
+            uploadFilesBase64 = [];
+
+            if (input.files) {
+                Array.from(input.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const base64Str = e.target.result.split(',')[1];
+                        uploadFilesBase64.push({
+                            mimeType: file.type,
+                            data: base64Str
+                        });
+
+                        // Render preview element
+                        const previewWrapper = document.createElement('div');
+                        previewWrapper.className = 'relative w-14 h-14 rounded-lg overflow-hidden border border-gray-200 shadow-sm';
+                        previewWrapper.innerHTML = `
+                            <img src="${e.target.result}" class="w-full h-full object-cover">
+                        `;
+                        container.appendChild(previewWrapper);
+                    };
+                    reader.readAsDataURL(file);
+                });
+                showNotification(`Berhasil upload ${input.files.length} gambar.`);
+            }
+        }
+
+        function handleScriptImage(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    scriptImgBase64 = {
+                        mimeType: file.type,
+                        data: e.target.result.split(',')[1]
+                    };
+                    document.getElementById('script-preview-img').src = e.target.result;
+                    document.getElementById('script-image-preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeScriptImage() {
+            scriptImgBase64 = null;
+            document.getElementById('script-product-image').value = '';
+            document.getElementById('script-image-preview').classList.add('hidden');
+        }
+
+        // FEATURE 1: AI AFFILIATE IMAGE LOGIC
+        async function generateAffiliateImage(isRegen = false) {
+            const promptInput = document.getElementById('image-prompt').value.trim();
+            const ratio = document.getElementById('image-ratio').value;
+            const count = parseInt(document.getElementById('image-count').value);
+            const loader = document.getElementById('image-loader');
+            const outputPanel = document.getElementById('image-output-panel');
+            const grid = document.getElementById('image-results-grid');
+
+            loader.classList.remove('hidden');
+            outputPanel.classList.add('hidden');
+            grid.innerHTML = '';
+
+            // Premium Prompt Construction
+            let finalPrompt = "Buatkan gambar produk affiliate yang menarik, aesthetic, clean, high converting, lighting natural, dan terlihat premium untuk TikTok / Shopee. ";
+            if (promptInput) {
+                finalPrompt += promptInput;
+            } else {
+                finalPrompt += "Sebuah produk modern lifestyle inovatif diletakkan di studio mini dengan pencahayaan sinematik.";
+            }
+
+            // Determine if Text-to-Image or Image-to-Image
+            const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image-preview:generateContent?key=" + apiKey;
+            
+            try {
+                // Build execution array for multiple image variation generations
+                const requests = [];
+                for (let i = 0; i < count; i++) {
+                    const uniquePrompt = finalPrompt + (i > 0 ? ` variasi sudut atau posisi alternatif ${i + 1}` : "");
+                    
+                    const payload = {
+                        contents: [{
+                            role: 'user',
+                            parts: [
+                                { text: uniquePrompt },
+                                ...(uploadFilesBase64.length > 0 ? [{
+                                    inlineData: {
+                                        mimeType: uploadFilesBase64[0].mimeType,
+                                        data: uploadFilesBase64[0].data
+                                    }
+                                }] : [])
+                            ]
+                        }],
+                        generationConfig: {
+                            responseModalities: ['IMAGE'],
+                            imageConfig: { aspectRatio: ratio }
+                        }
+                    };
+
+                    requests.push(
+                        fetch(endpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        }).then(r => r.json())
+                    );
+                }
+
+                // Execute concurrent API calls
+                const responses = await Promise.all(requests);
+                
+                responses.forEach((res, index) => {
+                    const part = res?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                    if (part) {
+                        const imgUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                        
+                        // Render Grid Cards
+                        const card = document.createElement('div');
+                        card.className = 'bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between';
+                        card.innerHTML = `
+                            <img src="${imgUrl}" class="w-full aspect-[4/5] object-cover bg-gray-50">
+                            <div class="p-2.5">
+                                <a href="${imgUrl}" download="affiliate-image-${index + 1}.png" class="w-full bg-black text-white text-[10px] font-bold py-1.5 rounded-lg flex items-center justify-center gap-1 hover:bg-gray-800 transition-colors">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        `;
+                        grid.appendChild(card);
+
+                        // Save image history
+                        saveToHistory({
+                            type: 'image',
+                            data: imgUrl,
+                            title: `Visual Produk Aesthetic ${index + 1}`,
+                            desc: `Rasio ${ratio} | ${promptInput || 'Tema Default'}`
+                        });
+                    } else {
+                        console.error('Failure inside image chunk response', res);
+                    }
+                });
+
+                if(grid.children.length > 0) {
+                    outputPanel.classList.remove('hidden');
+                    showNotification("Visual produk berhasil diciptakan!");
+                } else {
+                    showNotification("Gagal memproses visual produk.", "error");
+                }
+
+            } catch (err) {
+                console.error(err);
+                showNotification("Terjadi kesalahan jaringan/sistem.", "error");
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // FEATURE 2: AI SCRIPT GENERATOR LOGIC
+        async function generateScript() {
+            const productName = document.getElementById('script-product-name').value.trim();
+            const scriptType = document.getElementById('script-type').value;
+            const scriptTarget = document.getElementById('script-target').value;
+            const loader = document.getElementById('script-loader');
+            const outputPanel = document.getElementById('script-output-panel');
+            const textResult = document.getElementById('script-result-text');
+
+            if(!productName && !scriptImgBase64) {
+                showNotification("Harap masukkan nama produk atau unggah gambar produk!", "error");
+                return;
+            }
+
+            loader.classList.remove('hidden');
+            outputPanel.classList.add('hidden');
+
+            const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
+
+            // Strict One-Paragraph Hooky Prompt Creation
+            const basePrompt = `Buatkan script affiliate TikTok yang HIGH CONVERTING.
+Data:
+- Jenis konten: ${scriptType}
+- Target audience: ${scriptTarget}
+- Produk: ${productName ? productName : 'Analisa produk dari gambar yang disediakan.'}
+
+FORMAT OUTPUT:
+- Harus 1 PARAGRAF UTUH
+- Gabungan: Hook + Deskripsi Produk + CTA
+- Tidak boleh bullet / list / nomor
+- Bahasa santai, natural, gaul khas Indonesia, seperti orang sedang mengobrol di video
+- Persuasif dan sangat menjual. Tanpa salam pembuka formal atau penutup yang kaku.`;
+
+            const payload = {
+                contents: [{
+                    role: 'user',
+                    parts: [
+                        { text: basePrompt },
+                        ...(scriptImgBase64 ? [{
+                            inlineData: {
+                                mimeType: scriptImgBase64.mimeType,
+                                data: scriptImgBase64.data
+                            }
+                        }] : [])
+                    ]
+                }]
+            };
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    textResult.innerText = text.replace(/\n+/g, ' ').trim(); // Ensure single unified paragraph block
+                    outputPanel.classList.remove('hidden');
+                    showNotification("Naskah script video berhasil digenerate!");
+
+                    // Save script history
+                    saveToHistory({
+                        type: 'script',
+                        data: textResult.innerText,
+                        title: `Naskah: ${productName || 'Analisis Gambar'}`,
+                        desc: `${scriptType} | Target: ${scriptTarget}`
+                    });
+                } else {
+                    showNotification("Gagal menghasilkan script.", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showNotification("Masalah koneksi API.", "error");
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // Action from Script to voice converter
+        function sendScriptToVO() {
+            const text = document.getElementById('script-result-text').innerText;
+            openFeature('voice');
+            document.getElementById('voice-text').value = text;
+            showNotification("Naskah dipindahkan ke AI Voice Over!");
+        }
+
+        // FEATURE 3: AI RISET PRODUK LOGIC
+        async function runProductResearch() {
+            const platform = document.getElementById('research-platform').value;
+            const period = document.getElementById('research-period').value;
+            const category = document.getElementById('research-category').value;
+            const loader = document.getElementById('research-loader');
+            const outputPanel = document.getElementById('research-output-panel');
+            const resultsList = document.getElementById('research-results-list');
+
+            loader.classList.remove('hidden');
+            outputPanel.classList.add('hidden');
+            resultsList.innerHTML = '';
+
+            const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
+
+            // Structured JSON Response Schema
+            const payload = {
+                contents: [{
+                    role: 'user',
+                    parts: [{
+                        text: `Berikan 10 produk affiliate yang sedang trending berdasarkan platform ${platform}, periode ${period}, dan kategori ${category}. Data harus realistis dan up-to-date.`
+                    }]
+                }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                name: { type: "STRING" },
+                                desc: { type: "STRING" },
+                                reason: { type: "STRING" },
+                                target: { type: "STRING" },
+                                contentIdea: { type: "STRING" }
+                            },
+                            required: ["name", "desc", "reason", "target", "contentIdea"]
+                        }
+                    }
+                }
+            };
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (rawJson) {
+                    const productsArray = JSON.parse(rawJson);
+                    
+                    productsArray.forEach((product, index) => {
+                        // Create direct affiliate marketplaces links
+                        const searchParam = encodeURIComponent(product.name);
+                        const searchLink = platform === 'Shopee' 
+                            ? `https://shopee.co.id/search?keyword=${searchParam}`
+                            : `https://www.tiktok.com/search?q=${searchParam}`;
+
+                        // UI Product Cards
+                        const card = document.createElement('div');
+                        card.className = 'bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:border-gray-200 transition-colors relative overflow-hidden';
+                        card.innerHTML = `
+                            <div class="absolute right-0 top-0 bg-[#00FF88] text-black font-extrabold text-[10px] px-3 py-1 rounded-bl-xl shadow-sm">
+                                RANK ${index + 1}
+                            </div>
+                            <h4 class="text-xs font-bold text-gray-900 pr-16 mb-1">${product.name}</h4>
+                            <p class="text-[11px] text-gray-500 leading-relaxed mb-3">${product.desc}</p>
+                            
+                            <div class="space-y-1.5 border-t border-gray-100 pt-2 text-[10px]">
+                                <p class="text-gray-600"><span class="font-bold text-black">🔥 Mengapa Trend:</span> ${product.reason}</p>
+                                <p class="text-gray-600"><span class="font-bold text-black">🎯 Target Utama:</span> ${product.target}</p>
+                                <p class="text-gray-600"><span class="font-bold text-black">💡 Ide Video:</span> ${product.contentIdea}</p>
+                            </div>
+
+                            <div class="flex gap-2 mt-4">
+                                <a href="${searchLink}" target="_blank" class="flex-1 bg-black text-[#00FF88] text-center text-xs font-bold py-2 rounded-xl flex items-center justify-center gap-1 hover:bg-gray-800 transition-colors">
+                                    <i class="fas fa-shopping-bag"></i> Cari Produk
+                                </a>
+                                <button onclick="toggleFavorite('${btoa(unescape(encodeURIComponent(JSON.stringify(product))))}')" class="w-10 h-10 bg-gray-50 border border-gray-100 hover:bg-red-50 hover:text-red-500 rounded-xl flex items-center justify-center transition-colors text-gray-400">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        `;
+                        resultsList.appendChild(card);
+                    });
+
+                    outputPanel.classList.remove('hidden');
+                    showNotification("Riset pasar berhasil dijalankan!");
+                } else {
+                    showNotification("Gagal melacak data trending.", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showNotification("Terjadi kendala integrasi data.", "error");
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // FEATURE 4: AI VOICE OVER GENERATOR LOGIC
+        let audioPlayState = false;
+        let generatedAudioUrl = null;
+
+        async function generateVoiceOver() {
+            const text = document.getElementById('voice-text').value.trim();
+            const style = document.getElementById('voice-style').value;
+            const character = document.getElementById('voice-character').value;
+            const loader = document.getElementById('voice-loader');
+            const outputPanel = document.getElementById('voice-output-panel');
+
+            if (!text) {
+                showNotification("Tuliskan narasi terlebih dahulu!", "error");
+                return;
+            }
+
+            loader.classList.remove('hidden');
+            outputPanel.classList.add('hidden');
+
+            const ttsVoice = voiceMapping[character] || "Zephyr";
+            const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + apiKey;
+
+            // Direct TTS Synthesis Payload
+            const payload = {
+                contents: [{
+                    parts: [{ text: `Katakan dengan gaya ${style} yang memikat: ${text}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: ttsVoice }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)?.[1] || "24000", 10);
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    
+                    // Convert raw PCM to wave container format
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    generatedAudioUrl = URL.createObjectURL(wavBlob);
+
+                    // Config Player UI
+                    const audioEl = document.getElementById('audio-element');
+                    audioEl.src = generatedAudioUrl;
+                    document.getElementById('voice-info-subtitle').innerText = `Karakter: ${character} | Gaya: ${style}`;
+                    document.getElementById('btn-voice-download').href = generatedAudioUrl;
+
+                    // Trigger metadata analysis
+                    audioEl.addEventListener('loadedmetadata', () => {
+                        document.getElementById('audio-time-total').innerText = formatTime(audioEl.duration);
+                    });
+
+                    // Progress Update Listener
+                    audioEl.addEventListener('timeupdate', () => {
+                        const progress = (audioEl.currentTime / audioEl.duration) * 100;
+                        document.getElementById('audio-progress-bar').style.width = `${progress}%`;
+                        document.getElementById('audio-time-current').innerText = formatTime(audioEl.currentTime);
+                    });
+
+                    outputPanel.classList.remove('hidden');
+                    showNotification("Audio Promosi Berhasil Diciptakan!");
+
+                    // Save voice history
+                    saveToHistory({
+                        type: 'voice',
+                        data: generatedAudioUrl,
+                        title: `Voice Over: ${character}`,
+                        desc: `Gaya: ${style} | "${text.substring(0, 30)}..."`
+                    });
+                } else {
+                    showNotification("Gagal memproses suara. Pastikan naskah valid.", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showNotification("Koneksi gagal saat render audio.", "error");
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // Audio Player Controls
+        function togglePlayVoice() {
+            const audioEl = document.getElementById('audio-element');
+            const playIcon = document.getElementById('voice-play-icon');
+
+            if (audioPlayState) {
+                audioEl.pause();
+                playIcon.className = "fas fa-play ml-1";
+            } else {
+                audioEl.play();
+                playIcon.className = "fas fa-pause";
+            }
+            audioPlayState = !audioPlayState;
+        }
+
+        function onAudioEnded() {
+            audioPlayState = false;
+            document.getElementById('voice-play-icon').className = "fas fa-play ml-1";
+            document.getElementById('audio-progress-bar').style.width = `0%`;
+            document.getElementById('audio-time-current').innerText = "0:00";
+        }
+
+        function seekAudio(event) {
+            const audioEl = document.getElementById('audio-element');
+            const container = event.currentTarget;
+            const clickPosition = (event.pageX - container.getBoundingClientRect().left) / container.offsetWidth;
+            if (audioEl.duration) {
+                audioEl.currentTime = clickPosition * audioEl.duration;
+            }
+        }
+
+        // WAV Compilation Helper functions (Signed PCM16 container generator)
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // Raw Format
+            view.setUint16(22, 1, true); // Mono Channels
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * 2, pcm16[i], true);
+            }
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function formatTime(secs) {
+            if (isNaN(secs)) return "0:00";
+            const m = Math.floor(secs / 60);
+            const s = Math.floor(secs % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // HISTORY DATABASE CONTROLLERS
+        function saveToHistory(item) {
+            const db = JSON.parse(localStorage.getItem('ag_history')) || [];
+            item.id = Date.now() + Math.random().toString(36).substr(2, 5);
+            item.timestamp = new Date().toLocaleString('id-ID');
+            db.unshift(item); // Push to start of list
+            localStorage.setItem('ag_history', JSON.stringify(db));
+            updateProfileStats();
+        }
+
+        function renderHistory(filter = 'all') {
+            const db = JSON.parse(localStorage.getItem('ag_history')) || [];
+            const container = document.getElementById('history-items-container');
+            container.innerHTML = '';
+
+            // Handle Navigation Tabs highlights inside history
+            const categories = ['all', 'image', 'script', 'voice'];
+            categories.forEach(cat => {
+                const tab = document.getElementById(`hist-tab-${cat}`);
+                if (tab) {
+                    if (cat === filter) {
+                        tab.className = "flex-1 py-1.5 text-center text-xs font-bold rounded-lg transition-colors bg-white shadow-sm text-black";
+                    } else {
+                        tab.className = "flex-1 py-1.5 text-center text-xs font-bold rounded-lg text-gray-500 hover:text-black transition-colors";
+                    }
+                }
+            });
+
+            const filteredData = filter === 'all' ? db : db.filter(item => item.type === filter);
+
+            if (filteredData.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-2">
+                        <i class="fas fa-folder-open text-gray-300 text-3xl"></i>
+                        <p class="text-xs text-gray-400 font-medium">Belum ada riwayat aktivitas ditemukan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white border border-gray-100 p-4 rounded-xl shadow-sm space-y-3 relative";
+                
+                let previewSection = '';
+                if (item.type === 'image') {
+                    previewSection = `<img src="${item.data}" class="w-20 h-20 rounded-lg object-cover border border-gray-100">`;
+                } else if (item.type === 'voice') {
+                    previewSection = `
+                        <audio controls class="w-full h-8 mt-1 text-xs">
+                            <source src="${item.data}" type="audio/wav">
+                        </audio>
+                    `;
+                } else {
+                    previewSection = `<p class="text-[11px] text-gray-600 italic bg-gray-50 p-2.5 rounded-lg line-clamp-3 select-all">${item.data}</p>`;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="inline-block text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                                item.type === 'image' ? 'bg-blue-50 text-blue-600' :
+                                item.type === 'script' ? 'bg-purple-50 text-purple-600' : 'bg-amber-50 text-amber-600'
+                            }">${item.type}</span>
+                            <h4 class="text-xs font-bold text-gray-900 mt-1.5">${item.title}</h4>
+                            <p class="text-[9px] text-gray-400 font-semibold mt-0.5">${item.timestamp}</p>
+                        </div>
+                        <button onclick="deleteHistoryItem('${item.id}', '${filter}')" class="text-gray-300 hover:text-red-500 transition-colors text-xs p-1">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-gray-500">${item.desc}</p>
+                    <div class="pt-1">${previewSection}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterHistory(filter) {
+            renderHistory(filter);
+        }
+
+        function deleteHistoryItem(id, currentFilter) {
+            let db = JSON.parse(localStorage.getItem('ag_history')) || [];
+            db = db.filter(item => item.id !== id);
+            localStorage.setItem('ag_history', JSON.stringify(db));
+            renderHistory(currentFilter);
+            updateProfileStats();
+            showNotification("Riwayat terhapus!");
+        }
+
+        function clearHistory() {
+            localStorage.setItem('ag_history', JSON.stringify([]));
+            renderHistory('all');
+            updateProfileStats();
+            showNotification("Semua riwayat berhasil dikosongkan!");
+        }
+
+        // FAVORITES DATABASE CONTROLLERS
+        function toggleFavorite(encodedProduct) {
+            const product = JSON.parse(decodeURIComponent(escape(atob(encodedProduct))));
+            let favs = JSON.parse(localStorage.getItem('ag_favorites')) || [];
+            
+            const existingIndex = favs.findIndex(item => item.name === product.name);
+            if (existingIndex > -1) {
+                favs.splice(existingIndex, 1);
+                showNotification("Dihapus dari daftar favorit!", "info");
+            } else {
+                favs.push(product);
+                showNotification("Ditambahkan ke daftar favorit!", "success");
+            }
+            localStorage.setItem('ag_favorites', JSON.stringify(favs));
+        }
+
+        function renderFavorites() {
+            const favs = JSON.parse(localStorage.getItem('ag_favorites')) || [];
+            const container = document.getElementById('favorites-container');
+            container.innerHTML = '';
+
+            if (favs.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-2">
+                        <i class="fas fa-heart text-gray-300 text-3xl"></i>
+                        <p class="text-xs text-gray-400 font-medium">Kamu belum menyukai produk apa pun.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            favs.forEach((product, index) => {
+                const searchParam = encodeURIComponent(product.name);
+                const searchLink = `https://shopee.co.id/search?keyword=${searchParam}`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-gray-100 rounded-2xl p-4 shadow-sm relative';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex-1">
+                            <h4 class="text-xs font-bold text-gray-900">${product.name}</h4>
+                            <p class="text-[10px] text-gray-400 mt-0.5">${product.target}</p>
+                        </div>
+                        <button onclick="removeFavorite(${index})" class="text-red-500 hover:text-red-600 transition-colors text-xs p-1">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-2 line-clamp-2">${product.desc}</p>
+                    <div class="flex gap-2 mt-4">
+                        <a href="${searchLink}" target="_blank" class="flex-1 bg-black text-[#00FF88] text-center text-xs font-bold py-2 rounded-xl flex items-center justify-center gap-1 hover:bg-gray-800 transition-colors">
+                            <i class="fas fa-shopping-bag"></i> Cari Produk
+                        </a>
+                        <button onclick="quickUseProduct('${btoa(unescape(encodeURIComponent(JSON.stringify(product))))}')" class="bg-[#00FF88] text-black text-xs font-bold px-4 rounded-xl flex items-center justify-center gap-1 hover:opacity-95 transition-opacity">
+                            Buat Script
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function removeFavorite(index) {
+            let favs = JSON.parse(localStorage.getItem('ag_favorites')) || [];
+            favs.splice(index, 1);
+            localStorage.setItem('ag_favorites', JSON.stringify(favs));
+            renderFavorites();
+            showNotification("Berhasil menghapus favorit.");
+        }
+
+        function quickUseProduct(encodedProduct) {
+            const product = JSON.parse(decodeURIComponent(escape(atob(encodedProduct))));
+            openFeature('script');
+            document.getElementById('script-product-name').value = product.name;
+            showNotification("Detail produk berhasil dipasangkan ke generator!");
+        }
+
+        // PROFILE STATISTICS
+        function updateProfileStats() {
+            const db = JSON.parse(localStorage.getItem('ag_history')) || [];
+            const imagesCount = db.filter(item => item.type === 'image').length;
+            const scriptsCount = db.filter(item => item.type === 'script').length;
+            const voicesCount = db.filter(item => item.type === 'voice').length;
+
+            document.getElementById('profile-stat-images').innerText = imagesCount;
+            document.getElementById('profile-stat-scripts').innerText = scriptsCount;
+            document.getElementById('profile-stat-voices').innerText = voicesCount;
+        }
+
+        // Direct Text Copy Utility Helper
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            showNotification("Naskah disalin ke papan klip!");
+        }
+    </script>
+</body>
+</html>
